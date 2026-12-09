@@ -1,0 +1,68 @@
+{
+  "name": "mutation-lens",
+  "displayName": "Mutation Lens",
+  "description": "Start a mutation testing workflow from a selection in VS Code.",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.webview.json",
+    "test": "npm run test:extension",
+    "test:extension": "tsc -p tsconfig.test.json && cd dist/test-build && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "1.91.0"
+  },
+  "dependencies": {
+    "typescript": "~5.9.3"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Mutation Lens runs a test command in the workspace."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mutation-lens",
+          "title": "Mutation Lens",
+          "icon": "$(beaker)"
+        }
+      ]
+    },
+    "views": {
+      "mutation-lens": [
+        {
+          "id": "mutationLens.sidebar",
+          "name": "Mutation Lens",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mutationLens.testSelection",
+        "title": "Mutation Lens: Test Code"
+      },
+      {
+        "command": "mutationLens.testCurrentChanges",
+        "title": "Mutation Lens: Test Current Changes"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mutationLens.testSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@90"
+        }
+      ]
+    }
+  }
+}

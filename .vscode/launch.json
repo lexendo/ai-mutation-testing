@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Mutation Lens",
+      "type": "extensionHost",
+      "request": "launch",
+      "noDebug": true,
+      "preLaunchTask": "Build Mutation Lens",
+      "outFiles": ["${workspaceFolder}/mutation-lens/dist/**/*.js"],
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/mutation-lens",
+        "--new-window"
+      ]
+    }
+  ]
+}

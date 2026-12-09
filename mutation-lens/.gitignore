@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.vsix
+/.mutation-lens-run-*/
+/playground-git-demo/
+/.playground-git-demo-*/

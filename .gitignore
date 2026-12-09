@@ -1,0 +1,27 @@
+# Local agent instructions and planning
+AGENTS.md
+CLAUDE.md
+.agents/
+.codex/
+.claude/
+**/.vscode/mcp.json
+**/docs/superpowers/
+/docs/tasks.md
+/mutation-lens/docs/tasks.md
+
+# Local Mutation Lens fixtures
+/playground/
+/mutation-lens/playground/
+/mutation-lens/playground-patches/
+/mutation-lens/scripts/prepare-git-playground.cjs
+
+# Local environment and Python tooling
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

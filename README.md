@@ -1,5 +1,14 @@
 # AI-Assisted Mutation Testing
 
+## Mutation Lens
+
+Aktuálny prototyp diplomovky je VS Code rozšírenie [Mutation Lens](mutation-lens/README.md).
+Z koreňa repozitára spusti `npm --prefix mutation-lens ci` a vo VS Code stlač **F5**
+s konfiguráciou **Run Mutation Lens**. Vo vývojovom okne potom otvor repozitár, na ktorom chceš spustiť mutačné testy.
+
+Dokumenty diplomovky sú v [docs/](docs/). Staršie experimenty s Cosmic Ray
+a Mutation MCP Serverom sú v samostatných priečinkoch repozitára.
+
 **Aktuálna verzia (kostra) diplomovej práce a prezentácia sa nachádzajú v docs**
 
 Diplomová práca: **Testovanie mutácií s podporou umelej inteligencie: Inteligentné procesy pre automatizované zabezpečenie kvality**

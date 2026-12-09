@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2021", "DOM"],
+    "types": [],
+    "rootDir": "src/sidebar",
+    "outDir": "dist/sidebar"
+  },
+  "include": ["src/sidebar/client.ts"],
+  "exclude": []
+}

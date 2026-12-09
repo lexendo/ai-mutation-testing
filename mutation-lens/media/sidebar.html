@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}}; script-src 'nonce-{{nonce}}';">
+  <link rel="stylesheet" href="{{styleUri}}">
+  <title>Mutation Lens</title>
+</head>
+<body>
+  <main>
+    <div class="sidebar-toolbar">
+      <button id="test-current-changes" class="secondary" type="button">Test Current Changes</button>
+      <button id="open-settings" class="icon-button" type="button" aria-label="Run settings"
+        aria-haspopup="dialog" aria-controls="run-settings" title="Run settings" hidden>⚙︎</button>
+    </div>
+    <p id="empty" class="hint">Or select code in the editor, right-click, and choose <strong>Mutation Lens: Test Code</strong>.</p>
+    <div id="run-controls" hidden>
+      <section class="scope" aria-labelledby="selection-heading">
+        <h2 id="selection-heading">Selected code</h2>
+        <p id="location" class="location"></p>
+        <p id="git-changes-status" class="hint" role="status" hidden></p>
+        <details id="scope-preview">
+          <summary id="scope-preview-label">Show code</summary>
+          <pre id="snippet-preview" tabindex="0" aria-label="Selected code preview"><code id="snippet"></code></pre>
+          <div id="git-change-files"></div>
+        </details>
+      </section>
+
+      <p id="settings-summary" class="summary-meta"></p>
+      <div class="actions run-actions">
+        <button id="run-mutations" type="button" hidden>Run mutations</button>
+        <select id="mutation-mode" aria-label="Mutations per run" title="Mutations per run" hidden>
+          <option value="single">Single</option>
+          <option value="auto">Auto · up to 10</option>
+        </select>
+        <button id="cancel" type="button" class="secondary" hidden>Cancel</button>
+      </div>
+      <p id="run-status" role="status" hidden></p>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+
+    <dialog id="run-settings" aria-labelledby="run-settings-heading">
+      <form id="settings-form" method="dialog" class="settings-fields">
+        <h2 id="run-settings-heading">Run settings</h2>
+        <div class="field">
+          <label for="test-command">Test command</label>
+          <input id="test-command" type="text" required maxlength="2000" spellcheck="false" placeholder="npm run test" autofocus>
+        </div>
+        <div class="actions">
+          <button id="choose-model" type="button" class="secondary">Choose model</button>
+          <span id="selected-model"></span>
+        </div>
+        <p class="hint">Model runs send code context and detected test files after the baseline passes.</p>
+        <div class="actions settings-actions">
+          <button id="close-settings" type="button" class="secondary">Close</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Mutation results</h2>
+      <p id="mutation-batch-status" class="location" role="status" hidden></p>
+      <ul id="current-mutation-list" class="mutation-list" aria-label="Current run results" hidden></ul>
+      <div class="history-footer">
+        <details id="mutation-history" hidden>
+          <summary id="mutation-history-summary">Earlier results</summary>
+          <ul id="mutation-history-list" class="mutation-list"></ul>
+        </details>
+        <button id="reset-history" class="location-link" type="button" hidden>Reset history</button>
+      </div>
+      <div id="mutation-detail" class="mutation-detail" role="region" aria-label="Mutation details" hidden>
+        <p id="recorded-command" class="location" hidden>Ran <code id="recorded-command-text"></code></p>
+        <div id="proposal" hidden>
+          <pre tabindex="0" aria-label="Proposed change"><code><span id="proposal-before" class="diff-before"></span><span id="proposal-after" class="diff-after"></span></code></pre>
+          <p id="proposal-reason"></p>
+        </div>
+        <div id="mutation-row" class="result" hidden>
+          <p id="mutation"></p>
+          <ul id="mutation-tests" class="failed-tests" hidden></ul>
+        </div>
+        <button id="suggest-test" type="button" class="secondary" hidden>Suggest test</button>
+        <div id="test-suggestion-row" class="result" hidden>
+          <strong>Suggested test</strong>
+          <p id="test-suggestion-status" role="status"></p>
+          <div id="test-suggestion-preview" hidden>
+            <p id="test-suggestion-location" class="location"></p>
+            <pre tabindex="0" aria-label="Suggested test"><code id="test-suggestion-code"></code></pre>
+            <button id="add-test" type="button" hidden>Add test</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <details id="run-details" hidden>
+      <summary>Run details</summary>
+      <div id="baseline-row" class="result" hidden>
+        <strong>Baseline</strong>
+        <p id="baseline"></p>
+        <ul id="baseline-tests" class="failed-tests" hidden></ul>
+      </div>
+      <div id="model-row" class="result" hidden>
+        <strong>Model review</strong>
+        <p id="model"></p>
+        <div id="model-run-details" hidden>
+          <p id="model-run-metrics" class="hint"></p>
+          <p id="model-request-breakdown" class="hint" hidden></p>
+          <details id="model-block-details">
+            <summary id="model-block-summary">Code blocks</summary>
+            <p class="hint">A block groups editable lines with code for context. Lens applies mutations within the linked ranges.</p>
+            <ol id="model-block-list"></ol>
+          </details>
+          <p id="skipped-proposals" class="hint" hidden>Some proposals were skipped. See Output → Mutation Lens.</p>
+        </div>
+      </div>
+      <div id="mutation-run-row" class="result" hidden>
+        <strong>Mutation tests</strong>
+        <p id="mutation-run-status"></p>
+      </div>
+    </details>
+  </main>
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>
